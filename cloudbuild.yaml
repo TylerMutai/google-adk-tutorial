@@ -1,0 +1,70 @@
+steps:
+  # Create Directories
+  - name: 'gcr.io/$PROJECT_ID/firebase'
+    args: [ 'mkdir', '-p', 'libs/common/src/lib/config/production' ]
+
+  - name: 'gcr.io/$PROJECT_ID/firebase'
+    args: [ 'mkdir', '-p', 'libs/common/src/lib/config/review' ]
+
+  # Copy Secrets to Directory
+  - name: 'gcr.io/$PROJECT_ID/firebase'
+    args:
+      [
+        'cp',
+        '/usr/bin/config/review/environment.review.ts',
+        'libs/common/src/lib/config/review',
+      ]
+
+  - name: 'gcr.io/$PROJECT_ID/firebase'
+    args:
+      [
+        'cp',
+        '/usr/bin/config/review/service-key.review.json',
+        'libs/common/src/lib/config/review',
+      ]
+
+  - name: 'gcr.io/$PROJECT_ID/firebase'
+    args:
+      [
+        'cp',
+        '/usr/bin/config/production/environment.prod.ts',
+        'libs/common/src/lib/config/production',
+      ]
+
+  - name: 'gcr.io/$PROJECT_ID/firebase'
+    args:
+      [
+        'cp',
+        '/usr/bin/config/production/service-key.prod.json',
+        'libs/common/src/lib/config/production',
+      ]
+
+  # Install Dependencies
+  - name: 'gcr.io/$PROJECT_ID/firebase'
+    args: ['pnpm', 'install']
+
+  # Build the backend
+  - name: 'gcr.io/$PROJECT_ID/firebase'
+    args: ['npm', 'run', 'build-rest-backend']
+
+  # Deploy the backend.
+  - name: 'gcr.io/$PROJECT_ID/firebase'
+    args:
+      - gcloud
+      - functions
+      - deploy
+      - restBackend
+      - --region=us-central1
+      - --source=dist/apps/rest-backend
+      - --runtime=nodejs22
+      - --entry-point=restBackend
+      - --trigger-http
+      - --gen2
+
+images:
+  - 'gcr.io/$PROJECT_ID/firebase'
+
+options:
+  logging: CLOUD_LOGGING_ONLY
+
+  # GCLOUD_PROJECT=tokyo-select-website && npm run build-graphql-backend && gcloud functions deploy graphQLBackend --region=us-central1 --source=dist/apps/graphql-backend --allow-unauthenticated --runtime=nodejs22 --entry-point=graphQLBackend --trigger-http
