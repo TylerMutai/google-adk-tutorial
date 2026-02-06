@@ -1,0 +1,101 @@
+# See http://help.github.com/ignore-files/ for more about ignoring files.
+
+# compiled output
+dist
+tmp
+/out-tsc
+
+# dependencies
+node_modules
+
+# IDEs and editors
+/.idea
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# IDE - VSCode
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# misc
+/.sass-cache
+/connect.lock
+/coverage
+/libpeerconnection.log
+npm-debug.log
+yarn-error.log
+testem.log
+/typings
+
+# System Files
+.DS_Store
+Thumbs.db
+
+.nx/cache
+.nx/workspace-data
+.angular
+# Environment files
+_mobile/packages/features/library/.dart_tool/package_config.json
+_mobile/packages/features/library/.dart_tool/package_config_subset
+_mobile/packages/features/library/.dart_tool/version
+_mobile/packages/features/library/.flutter-plugins
+_mobile/packages/features/library/.flutter-plugins-dependencies
+_mobile/packages/features/library/pubspec.lock
+_mobile/apps/farm_better_ai_testing/pubspec.lock
+_mobile/apps/tokyo-select-extension-agent-app/pubspec.lock
+*.lock
+_mobile/apps/tokyo-select-extension-agent-app/lib/config/injection.config.dart
+_mobile/packages/shared/lib/application/blocs/data/data_bloc.freezed.dart
+_mobile/packages/features/authentication/.dart_tool/package_config.json
+_mobile/packages/features/authentication/.dart_tool/package_config_subset
+_mobile/packages/features/authentication/.dart_tool/version
+_mobile/packages/features/authentication/.flutter-plugins
+_mobile/packages/features/authentication/.flutter-plugins-dependencies
+_mobile/packages/features/authentication/pubspec.lock
+_mobile/packages/features/case-management/.dart_tool/package_config.json
+_mobile/packages/features/case-management/.dart_tool/package_config_subset
+_mobile/packages/features/case-management/.dart_tool/version
+_mobile/packages/features/case-management/.flutter-plugins
+_mobile/packages/features/case-management/.flutter-plugins-dependencies
+_mobile/packages/features/communication/.dart_tool/package_config.json
+_mobile/packages/features/solutions/pubspec.lock
+_mobile/packages/shared/.dart-tool
+_mobile/packages/shared/.flutter-plugins
+_mobile/packages/shared/.flutter-plugins-dependencies
+
+# Env files
+libs/common/src/lib/config/review/service-key.review.json
+libs/common/src/lib/config/production/service-key.prod.json
+libs/common/src/lib/config/testing/service-key.test.json
+
+libs/common/src/lib/config/review/environment.review.mts
+libs/common/src/lib/config/production/environment.prod.mts
+libs/common/src/lib/config/testing/environment.test.ts
+
+libs/common/src/lib/config/*
+
+libs/modules/auth/src/lib/helpers/constants/signingKeys/tokyo-select/secret.ts
+
+test.ts
+
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+firebase-debug.*.log
+firestore-debug.*.log
+ui-debug.*.log
+
+firebase/.env
+firebase/service-key.*.json
+.qodo
+
+firebase/config/*
+*.jsonl
+.vscode
